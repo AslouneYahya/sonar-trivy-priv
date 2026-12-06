@@ -5,6 +5,7 @@ pipeline {
     }
     environment {
         SONAR_IP = '172.31.47.42'
+        ECR_REGISTRY='854689493890.dkr.ecr.eu-north-1.amazonaws.com'
     } 
     stages {
         stage ('Trivy FS Scan'){
@@ -22,6 +23,12 @@ pipeline {
 -Dsonar.token="${SONAR_TOKEN}" \
 -Dsonar.qualitygate.wait=true'
                 }
+            }
+        }
+        stage ('ECR login') {
+            steps {
+                sh 'aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin $ECR_REGISTRY'
+
             }
         }
     }
