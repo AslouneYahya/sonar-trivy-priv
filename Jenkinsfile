@@ -5,7 +5,7 @@ pipeline {
     }
     environment {
         SONAR_IP = '172.31.47.42'
-        ECR_REGISTRY='854689493890.dkr.ecr.eu-north-1.amazonaws.com'
+        ECR_REGISTRY="854689493890.dkr.ecr.eu-north-1.amazonaws.com"
         IMAGE_REPO="${ECR_REGISTRY}/yahya-devsecops-project"
     } 
     stages {
