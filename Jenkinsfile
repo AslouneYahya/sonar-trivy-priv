@@ -1,6 +1,6 @@
 pipeline {
     agent {label 'docker-maven-trivy'}
-    environmnent {
+    environment {
         SONAR_IP = '172.31.47.42'
     } 
     stages {
